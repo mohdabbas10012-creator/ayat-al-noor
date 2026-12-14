@@ -1,166 +1,34 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ayat Al Noor</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cormorant+Garamond:wght@500;700&family=Noto+Nastaliq+Urdu&family=Noto+Sans+Devanagari&display=swap">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b26"><title>Ayat Al Noor</title>
 <style>
-:root{--bg:#07131a;--card:#0e222b;--line:#1f3b46;--ink:#f3eee2;--dim:#93aab0;--gold:#e8bd63}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;padding:16px 16px 90px;max-width:720px;margin:auto}
-h1,h2{font-family:'Cormorant Garamond',serif;color:var(--gold)}
-h1{font-size:2.1rem;text-align:center}
-.sub{text-align:center;color:var(--dim);margin-bottom:14px}
-button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
-button{cursor:pointer}button.on{border-color:var(--gold);color:var(--gold)}
-.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
-.ar{font-family:'Amiri Quran',serif;direction:rtl;font-size:1.9rem;line-height:2.4}
-.ur{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;line-height:2.3}
-.hi{font-family:'Noto Sans Devanagari',sans-serif}
-.dim{color:var(--dim);font-size:.9rem}
-input{width:100%}
-.s{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin:6px 0}
-.w{display:inline-block;padding:0 6px;border:0;background:none;border-radius:10px;font:inherit}
-.w:hover,.w.sel{color:var(--gold);background:#17323d}
-#sheet{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;text-align:center;overflow:auto;padding:16px;z-index:5}
-#sheet canvas{width:min(100%,520px);height:240px;flex:none}
-#word{font-size:3.6rem;color:var(--gold)}
-#mean{font-family:'Cormorant Garamond',serif;font-size:1.9rem}
-</style>
-</head>
-<body>
-<main id="app"></main>
-<div id="sheet" role="dialog" aria-modal="true">
-  <div class="dim" id="count"></div>
-  <div class="ar" id="word"></div>
-  <div id="mean"></div>
-  <div class="dim" id="translit"></div>
-  <div id="root" class="card" hidden></div>
-  <canvas id="cv"></canvas>
-  <div class="row"><button id="prev">‹ Previous</button><button id="say">▶ Hear word</button><button id="next">Next ›</button></div>
-  <button id="close">Close</button>
-</div>
+:root{--bg:#0b1715;--panel:#122823;--gold:#d7b56d;--cream:#f4ead5;--muted:#b7c2b7;--line:#355147}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#18372f,#091310 65%);color:var(--cream);font-family:Georgia,serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line);background:#0b1916}.brand{font-size:20px;color:var(--gold)}.brand small{display:block;color:var(--muted);font:11px Arial;letter-spacing:2px}.btn{border:1px solid var(--line);background:#18352e;color:var(--cream);padding:10px 13px;border-radius:12px}main{max-width:900px;margin:auto;padding:17px}.hero{display:grid;gap:16px}.cover{position:relative;overflow:hidden;border:1px solid #806b42;border-radius:18px;min-height:250px;background:#182a22}.cover img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.65}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#04110de8,#04110d33)}.covertext{position:relative;z-index:1;padding:26px}.covertext .arabic{font-size:36px;color:#f7e8c5}.cover h1{font-size:28px;margin:6px 0;color:#f4dfb0}.cover p{color:#e5dcc9}.sectiontitle{font-size:19px;color:var(--gold);margin:25px 0 11px}.continue{background:linear-gradient(135deg,#1b3c32,#10241f);border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}.continue strong{display:block}.muted{color:var(--muted);font:13px Arial;margin-top:5px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--cream);padding:10px;border-radius:10px}.surahlist{display:grid;gap:9px}.surah{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--cream)}.number{width:34px;height:34px;border:1px solid #806b42;display:grid;place-items:center;transform:rotate(45deg);border-radius:8px;color:var(--gold);flex:none}.number span{transform:rotate(-45deg);font:13px Arial}.surahinfo{flex:1}.surahinfo b{display:block}.surahinfo small{color:var(--muted);font:12px Arial}.surahar{font-size:22px;color:var(--gold)}#reader,#bookmarks{display:none}.readerhead{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.readerhead h2{margin:8px 0;color:var(--gold)}.pagewrap{perspective:1200px;margin:18px auto;max-width:690px}.page{background:#f4ead5;color:#27372d;border-radius:5px 16px 16px 5px;min-height:470px;padding:24px 20px;box-shadow:0 12px 35px #0008,inset 8px 0 16px #bcae8b;transform-origin:left center;transition:transform .18s}.page.flipnext{transform:rotateY(-8deg)}.page.flipprev{transform:rotateY(8deg)}.pagehead{text-align:center;border-bottom:1px solid #b7a77e;padding-bottom:12px;margin-bottom:14px}.bism{font-size:25px;color:#7d6330}.pagehead small{display:block;color:#756b55;font:12px Arial;margin-top:5px}.ayah{padding:12px 2px}.qtext{font-family:"Noto Naskh Arabic","Amiri",serif;font-size:29px;line-height:2;text-align:right;direction:rtl;color:#1c352b}.trans{font:15px/1.7 Arial;color:#4a493e;margin-top:12px}.ayahno{display:inline-grid;place-items:center;border:1px solid #9b8759;border-radius:50%;width:25px;height:25px;font:11px Arial;color:#7d6330;margin-left:5px}.pagefoot{display:flex;justify-content:space-between;color:#84775a;font:12px Arial;border-top:1px solid #c8b88f;padding-top:10px;margin-top:12px}.readercontrols{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:690px;margin:auto}#notice{color:#f1cf86;font:13px Arial;min-height:18px}.empty{color:var(--muted);font:14px Arial;padding:16px}@media(min-width:650px){.hero{grid-template-columns:1.15fr .85fr}.cover{min-height:285px}.surahlist{grid-template-columns:1fr 1fr}}@media(max-width:430px){main{padding:12px}.page{padding:19px 14px;min-height:430px}.qtext{font-size:25px}.covertext{padding:21px}}
+</style></head><body>
+<header><div class="brand">AYAT AL NOOR<small>THE HOLY QUR'AN</small></div><button class="btn" id="bookmarksTop">☆ Bookmarks</button></header>
+<main>
+<section id="home"><div class="hero"><div class="cover"><img src="https://raw.githubusercontent.com/fawazahmed0/quran-api/1/quran.jpg" alt="Photograph of the Holy Qur'an" onerror="this.style.display='none'"><div class="covertext"><div class="arabic">الْقُرْآنُ الْكَرِيمُ</div><h1>The Holy Qur'an</h1><p>Read, reflect, and continue from where you last stopped.</p><button class="btn" id="startBtn">Open Qur'an →</button></div></div><div><div class="sectiontitle" style="margin-top:0">Continue reading</div><div class="continue"><div><strong id="continueTitle">Start your journey</strong><div class="muted" id="continueSub">Your last reading will appear here.</div></div><button class="btn" id="continueBtn">Continue</button></div><div class="sectiontitle">Your saved places</div><div class="continue"><div><strong id="savedCount">0 bookmarks</strong><div class="muted">Return to an ayah anytime.</div></div><button class="btn" id="viewBookmarks">View</button></div></div></div><div class="sectiontitle">Surahs</div><div class="toolbar"><input id="search" placeholder="Search surah…"></div><div class="surahlist" id="surahList"><div class="empty">Loading surahs…</div></div></section>
+<section id="reader"><div class="readerhead"><button class="btn" id="backBtn">← Home</button><div><h2 id="readerTitle">Surah</h2><div class="muted" id="readerMeta"></div></div><button class="btn" id="bookmarkBtn">☆ Bookmark</button></div><div class="toolbar"><select id="translation"><option value="en">English translation</option><option value="roman">Roman Urdu translation</option></select><select id="surahJump" aria-label="Choose surah"></select></div><div id="notice"></div><div class="pagewrap"><article class="page" id="page"><div class="pagehead"><div class="bism">﷽</div><small>In the name of Allah, the Most Merciful, the Especially Merciful</small></div><div id="ayahs"></div><div class="pagefoot"><span id="pageSurah">Surah</span><span id="pageNumber">1</span></div></article></div><div class="readercontrols"><button class="btn" id="prevBtn">← Previous</button><span class="muted" id="pageCount">1 / 1</span><button class="btn" id="nextBtn">Next →</button></div><p class="muted" style="text-align:center">Swipe left or right on the page to turn it.</p></section>
+<section id="bookmarks"><div class="readerhead"><button class="btn" id="bookmarkBack">← Home</button><h2>My Bookmarks</h2></div><div id="bookmarkList" class="surahlist"></div></section>
+</main>
 <script>
-const Q='https://api.quran.com/api/v4', A='https://api.alquran.cloud/v1';
-const LANG={en:['English','en.sahih'],ur:['Urdu','ur.jalandhry'],hi:['Hindi','hi.hindi']};
-const $=s=>document.querySelector(s), app=$('#app');
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let lang=store.get('lang','en'), read=store.get('read',{}), days=store.get('days',[]), surahs=[], cur=null, ticket=0;
-const player=new Audio(); let playing=null;
-const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.json()};
-const today=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
-function streak(){let n=0,d=new Date();if(!days.includes(today(d)))d.setDate(d.getDate()-1);while(days.includes(today(d))){n++;d.setDate(d.getDate()-1)}return n}
-const langBar=()=>`<div class="row">${Object.entries(LANG).map(([k,v])=>`<button data-lang="${k}" class="${k==lang?'on':''}">${v[0]}</button>`).join('')}</div>`;
-const fail=(e,again)=>{app.innerHTML=`<div class="card">Couldn't load. Please check your internet and try again.<p class="dim">${esc(e.message)}</p><div class="row"><button id="retry">Try again</button><button data-home>Home</button></div></div>`;$('#retry').onclick=again};
-function stop(){player.pause();playing=null}
-
-async function home(){
-  const t=++ticket;stop();cur=null;app.innerHTML='<p class="sub">Loading…</p>';
-  try{
-    if(!surahs.length)surahs=(await get(A+'/surah')).data;
-    if(t!=ticket)return;
-    const done=Object.keys(read).length;
-    app.innerHTML=`<h1>Ayat Al Noor</h1><p class="sub">Understand the Qur'an, word by word</p>${langBar()}
-    <div class="card"><h2>Today's verse</h2><div id="daily" class="dim">Loading…</div></div>
-    <div class="card">🔥 ${streak()} day streak · ${done} of 6236 verses read<progress max="6236" value="${done}" style="width:100%"></progress></div>
-    <input id="find" placeholder="Search surah name or number" aria-label="Search surah"><div id="list"></div>`;
-    const draw=q=>$('#list').innerHTML=surahs.filter(s=>(s.number+' '+s.englishName).toLowerCase().replace(/[-']/g,'').includes(q.toLowerCase().replace(/[-']/g,''))).map(s=>`<button class="s" data-surah="${s.number}"><span>${s.number}. ${esc(s.englishName)}<br><span class="dim">${s.numberOfAyahs} verses</span></span><span class="ar" style="font-size:1.3rem">${esc(s.name)}</span></button>`).join('');
-    draw('');$('#find').oninput=e=>draw(e.target.value);
-    const n=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%6236+1;
-    get(`${A}/ayah/${n}/editions/quran-uthmani,${LANG[lang][1]}`).then(({data:[a,tr]})=>{if(t!=ticket)return;$('#daily').className='';$('#daily').innerHTML=`<p class="ar">${esc(a.text)}</p><p class="${lang}">${esc(tr.text)}</p><button data-surah="${a.surah.number}" data-go="${a.numberInSurah}">${esc(a.surah.englishName)} ${a.surah.number}:${a.numberInSurah} ›</button>`}).catch(()=>{if(t==ticket)$('#daily').textContent="Today's verse couldn't load."});
-  }catch(e){if(t==ticket)fail(e,home)}
-}
-
-async function words(n){
-  let out=[],page=1,pages=1;
-  do{const d=await get(`${Q}/verses/by_chapter/${n}?words=true&language=${lang}&word_fields=text_uthmani&per_page=50&page=${page}`);out.push(...d.verses);pages=d.pagination.total_pages}while(++page<=pages);
-  return out.map(v=>v.words.filter(w=>w.char_type_name=='word'));
-}
-
-async function open(n,go){
-  const t=++ticket;stop();app.innerHTML='<p class="sub">Loading surah…</p>';scrollTo(0,0);
-  try{
-    const [ws,ed]=await Promise.all([words(n),get(`${A}/surah/${n}/editions/ar.alafasy,${LANG[lang][1]}`)]);
-    if(t!=ticket)return;
-    const [au,tr]=ed.data;
-    cur={n,ws,audio:au.ayahs.map(a=>a.audio),name:au.englishName};
-    app.innerHTML=`<div class="row"><button data-home>‹ All surahs</button></div><h1>${esc(au.englishName)}</h1><p class="sub ar">${esc(au.name)}</p>${langBar()}<p class="sub">Tap any word to understand it</p>`+
-    ws.map((v,i)=>`<article class="card" id="v${i+1}"><div class="dim">${n}:${i+1}</div><p class="ar">${v.map((w,j)=>`<button class="w" data-v="${i}" data-w="${j}">${esc(w.text_uthmani)}</button>`).join(' ')}</p><p class="${lang}">${esc(tr.ayahs[i].text)}</p><div class="row"><button data-play="${i}">▶ Listen</button><button data-read="${i+1}" class="${read[n+':'+(i+1)]?'on':''}">✓ Read</button></div></article>`).join('');
-    if(go)$('#v'+go)?.scrollIntoView();
-  }catch(e){if(t==ticket)fail(e,()=>open(n,go))}
-}
-
-/* Roots for Al-Fatihah, in word order. Empty = particle or pronoun with no root. Please have a scholar verify. */
-const FATIHA=[
- ['س م و:name','ا ل ه:light','ر ح م:mercy','ر ح م:mercy'],
- ['ح م د:praise','ا ل ه:light','ر ب ب:lord','ع ل م:worlds'],
- ['ر ح م:mercy','ر ح م:mercy'],
- ['م ل ك:lord','ي و م:time','د ي ن:time'],
- [':light','ع ب د:praise',':light','ع و ن:mercy'],
- ['ه د ي:path','ص ر ط:path','ق و م:path'],
- ['ص ر ط:path',':light','ن ع م:mercy',':light','غ ي ر:path','غ ض ب:storm',':light',':light','ض ل ل:storm']];
-/* Other surahs: pick a scene from the English meaning. */
-const THEMES=[['mercy',/merc|forg|rain|water|river|garden|bless/i],['worlds',/world|heaven|sky|skies|star|sun|moon|earth|creat/i],['time',/day|night|time|hour|morning|dawn/i],['path',/path|way|guid|straight/i],['storm',/punish|fire|hell|anger|wrath|astray/i],['lord',/lord|king|master|owner|power/i],['praise',/prais|thank|glor|worship|prayer/i]];
-
-let at=[0,0],scene='light';
-async function show(i,j){
-  at=[i,j];const w=cur.ws[i][j],n=cur.n;
-  document.querySelectorAll('.w').forEach(b=>b.classList.toggle('sel',+b.dataset.v==i&&+b.dataset.w==j));
-  $('#count').textContent=`${cur.name} ${n}:${i+1} · word ${j+1} of ${cur.ws[i].length}`;
-  $('#word').textContent=w.text_uthmani;
-  const got=w.translation?.language_name||'';
-  $('#mean').textContent=w.translation?.text||'';
-  $('#mean').className=lang=='ur'&&/urdu/i.test(got)?'ur':'';
-  $('#translit').textContent=(w.transliteration?.text||'')+(lang!='en'&&/english/i.test(got)?' · shown in English':'');
-  const special=n==1?FATIHA[i]?.[j]:null,[root,theme]=special?special.split(':'):['',null];
-  $('#root').hidden=!root;$('#root').innerHTML=root?`Root <span class="ar" style="font-size:1.4rem">${root}</span>`:'';
-  scene=theme||(THEMES.find(x=>x[1].test(lang=='en'?w.translation?.text||'':''))||['light'])[0];
-  $('#prev').disabled=!i&&!j;$('#next').disabled=i==cur.ws.length-1&&j==cur.ws[i].length-1;
-  if($('#sheet').style.display!='flex'){$('#sheet').style.display='flex';requestAnimationFrame(draw)}
-  if(!theme&&lang!='en'){
-    const d=await get(`${Q}/verses/by_key/${n}:${i+1}?words=true&language=en`).catch(()=>null);
-    if(d&&at[0]==i&&at[1]==j){const g=d.verse.words[j]?.translation?.text||'';scene=(THEMES.find(x=>x[1].test(g))||['light'])[0]}
-  }
-}
-function step(d){let[i,j]=at;j+=d;if(j<0){if(!i)return;j=cur.ws[--i].length-1}else if(j>=cur.ws[i].length){if(i==cur.ws.length-1)return;i++;j=0}show(i,j)}
-const close=()=>{$('#sheet').style.display='none';stop()};
-
-const cv=$('#cv'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function draw(ms){
-  if($('#sheet').style.display!='flex')return;
-  const W=cv.width=cv.clientWidth*devicePixelRatio,H=cv.height=cv.clientHeight*devicePixelRatio,t=calm?2:ms/1000,u=devicePixelRatio,x0=W/2,y0=H/2,T=Math.PI*2;
-  g.lineWidth=u*1.3;
-  const line=(c,pts)=>{g.strokeStyle=c;g.beginPath();pts.forEach((p,k)=>k?g.lineTo(...p):g.moveTo(...p));g.stroke()};
-  const dot=(x,y,r,c)=>{g.fillStyle=c;g.shadowColor=c;g.shadowBlur=18*u;g.beginPath();g.arc(x,y,r*u,0,T);g.fill();g.shadowBlur=0};
-  const seq=(n,f)=>Array.from({length:n},(_,k)=>f(k));
-  if(scene=='praise'||scene=='storm')seq(14,r=>line(`rgba(${scene=='storm'?'235,110,90':'232,189,99'},${.2+r/18})`,seq(81,k=>{const x=k/80*W,e=Math.exp(-(((x-x0)/(W/4))**2));return[x,H*.45+r*H*.035-e*H*.3*(1-r/16)+Math.sin(k/(scene=='storm'?2:6)+t*(scene=='storm'?5:1.5)+r/3)*6*u]})));
-  else if(scene=='mercy')seq(60,k=>{const x=(k*97%100)/100*W,y=((t*.18+k*.137)%1)*H;line('rgba(140,205,230,.6)',[[x,y],[x,y+14*u]]);if(y>H*.9)dot(x,H*.95,2,'#8ccde6')});
-  else if(scene=='lord')seq(12,r=>{g.strokeStyle=`rgba(130,215,195,${1-r/13})`;g.beginPath();g.arc(x0,H,((r+t*.6%1)*H/13),Math.PI,T);g.stroke()});
-  else if(scene=='worlds'){seq(4,r=>{const a=(r+1)*W*.11,b=a*.3,p=t*(1-r*.18)+r*2;g.strokeStyle='rgba(150,175,255,.45)';g.beginPath();g.ellipse(x0,y0,a,b,0,0,T);g.stroke();dot(x0+Math.cos(p)*a,y0+Math.sin(p)*b,3+r,'#aebfff')});dot(x0,y0,13,'#fff3cf')}
-  else if(scene=='time'){const R=H*.4;seq(24,k=>{const a=k/24*T;line('#8fa9b5',[[x0+Math.cos(a)*R,y0+Math.sin(a)*R],[x0+Math.cos(a)*R*.88,y0+Math.sin(a)*R*.88]])});const a=t*.7-T/4;line('#e8bd63',[[x0,y0],[x0+Math.cos(a)*R*.75,y0+Math.sin(a)*R*.75]]);dot(x0+Math.cos(a)*R,y0+Math.sin(a)*R,6,'#e8bd63')}
-  else if(scene=='path'){line('#5d8290',[[W*.1,H],[x0-6*u,H*.2]]);line('#5d8290',[[W*.9,H],[x0+6*u,H*.2]]);seq(7,k=>{const p=((k/7+t*.2)%1)**2;dot(x0,H*.2+p*H*.8,1+p*5,'#e8bd63')});dot(x0,H*.16,8,'#fff3cf')}
-  else{seq(36,k=>{const a=k/36*T+t*.12,r=H*(.2+.2*Math.abs(Math.sin(k*2.4+t)));line('rgba(232,189,99,.55)',[[x0+Math.cos(a)*H*.12,y0+Math.sin(a)*H*.12],[x0+Math.cos(a)*r,y0+Math.sin(a)*r]])});dot(x0,y0,scene=='name'?18:12,'#ffe6a8')}
-  requestAnimationFrame(draw);
-}
-
-function play(src,i){player.src=src;playing=i??null;player.play().catch(()=>{})}
-player.onerror=()=>{playing=null};
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.lang){lang=d.lang;store.set('lang',lang);cur?open(cur.n):home()}
-  else if(d.surah)open(+d.surah,d.go);
-  else if('home' in d)home();
-  else if(d.w!=null)show(+d.v,+d.w);
-  else if(d.play!=null){const i=+d.play;if(playing===i&&!player.paused)stop();else play(cur.audio[i],i)}
-  else if(d.read){const k=cur.n+':'+d.read;if(read[k])delete read[k];else{read[k]=1;if(!days.includes(today()))days.push(today())}b.classList.toggle('on');store.set('read',read);store.set('days',days)}
-});
-$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#close').onclick=close;
-$('#say').onclick=()=>{const u=cur.ws[at[0]][at[1]].audio_url;if(u)play('https://audio.qurancdn.com/'+u)};
-addEventListener('keydown',e=>{if(e.key=='Escape')close()});
-home();
-</script>
-</body>
-</html>
+const API="https://api.alquran.cloud/v1",ROMAN_API="https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/urd-maududi-la";
+const $=id=>document.getElementById(id);let surahs=[],currentSurah=1,verses=[],pageIndex=0,currentTranslation="en";
+const LAST="ayatNoorLastRead",MARKS="ayatNoorBookmarks";
+const getLast=()=>{try{return JSON.parse(localStorage.getItem(LAST)||"null")}catch{return null}};
+const getMarks=()=>{try{return JSON.parse(localStorage.getItem(MARKS)||"[]")}catch{return []}};
+function updateHome(){let l=getLast();$("continueTitle").textContent=l?`Surah ${surahs[l.surah-1]?.englishName||l.surah}`:"Start your journey";$("continueSub").textContent=l?`Continue from ayah ${l.ayah||1}`:"Your last reading will appear here.";$("savedCount").textContent=getMarks().length+" bookmarks"}
+function saveLast(){localStorage.setItem(LAST,JSON.stringify({surah:currentSurah,page:pageIndex,ayah:verses[pageIndex]?.numberInSurah||1}));updateHome()}
+async function loadSurahs(){try{let r=await fetch(API+"/surah");if(!r.ok)throw Error();surahs=(await r.json()).data;$("surahList").innerHTML="";surahs.forEach(s=>{let b=document.createElement("button");b.className="surah";b.dataset.search=(s.englishName+" "+s.name+" "+s.englishNameTranslation).toLowerCase();b.innerHTML=`<span class="number"><span>${s.number}</span></span><span class="surahinfo"><b>${s.englishName}</b><small>${s.englishNameTranslation} · ${s.numberOfAyahs} ayahs</small></span><span class="surahar">${s.name}</span>`;b.onclick=()=>openSurah(s.number,0);$("surahList").appendChild(b)});$("surahJump").innerHTML=surahs.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName}</option>`).join("");updateHome()}catch{$("surahList").innerHTML='<div class="empty">Could not load surahs. Check your internet and refresh.</div>'}}
+$("search").oninput=e=>{let q=e.target.value.toLowerCase();document.querySelectorAll(".surah").forEach(x=>x.style.display=x.dataset.search.includes(q)?"flex":"none")};
+async function openSurah(n,start=0){currentSurah=Number(n);pageIndex=Number(start)||0;currentTranslation=$("translation").value;$("home").style.display="none";$("bookmarks").style.display="none";$("reader").style.display="block";$("readerTitle").textContent="Loading…";$("ayahs").innerHTML="";$("notice").textContent="Loading Qur'an text…";$("surahJump").value=String(currentSurah);try{let r=await fetch(`${API}/surah/${currentSurah}/editions/quran-uthmani,en.sahih`);if(!r.ok)throw Error();let data=(await r.json()).data;verses=data[0].ayahs.map((a,i)=>({numberInSurah:a.numberInSurah,arabic:a.text,english:data[1].ayahs[i]?.text||"",roman:""}));$("readerTitle").textContent=surahs[currentSurah-1]?.englishName||"Surah "+currentSurah;$("readerMeta").textContent=(surahs[currentSurah-1]?.englishNameTranslation||"")+" · "+verses.length+" ayahs";$("pageSurah").textContent=$("readerTitle").textContent;if(currentTranslation==="roman")await loadRoman();pageIndex=Math.min(pageIndex,verses.length-1);renderPage();$("notice").textContent=$("notice").textContent||""}catch{$("notice").textContent="Could not load this surah. Check your connection and try again."}}
+async function loadRoman(){try{let r=await fetch(`${ROMAN_API}/${currentSurah}.json`);if(!r.ok)throw Error();let j=await r.json();let arr=Array.isArray(j)?j:(j.ayahs||j.data||j.verses||[]);let map=new Map(arr.map((v,i)=>[Number(v.numberInSurah||v.number||i+1),v.text||v.translation||v.verse||""]));verses.forEach(v=>v.roman=map.get(v.numberInSurah)||"");if(!verses.some(v=>v.roman))throw Error();$("notice").textContent="Roman Urdu edition: Maududi (Roman script)."}catch{verses.forEach(v=>v.roman="");$("notice").textContent="Roman Urdu could not be loaded. Please try later or choose English."}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderPage(){let v=verses[pageIndex];if(!v)return;let t=currentTranslation==="roman"?v.roman:v.english;$("ayahs").innerHTML=`<div class="ayah"><div class="qtext">${esc(v.arabic)} <span class="ayahno">${v.numberInSurah}</span></div><div class="trans">${esc(t||"Translation not available.")}</div></div>`;$("pageNumber").textContent=pageIndex+1;$("pageCount").textContent=(pageIndex+1)+" / "+verses.length;$("prevBtn").disabled=pageIndex===0;$("nextBtn").disabled=pageIndex===verses.length-1;let yes=getMarks().some(m=>m.surah===currentSurah&&m.ayah===v.numberInSurah);$("bookmarkBtn").textContent=yes?"★ Saved":"☆ Bookmark";saveLast()}
+function turn(d){let n=pageIndex+d;if(n<0||n>=verses.length)return;let p=$("page");p.classList.add(d>0?"flipnext":"flipprev");setTimeout(()=>{pageIndex=n;renderPage();p.classList.remove("flipnext","flipprev")},110)}
+$("prevBtn").onclick=()=>turn(-1);$("nextBtn").onclick=()=>turn(1);$("surahJump").onchange=e=>openSurah(e.target.value,0);
+$("translation").onchange=async e=>{currentTranslation=e.target.value;if(verses.length){if(currentTranslation==="roman")await loadRoman();renderPage()}};
+$("bookmarkBtn").onclick=()=>{let v=verses[pageIndex];if(!v)return;let a=getMarks(),i=a.findIndex(m=>m.surah===currentSurah&&m.ayah===v.numberInSurah);if(i>=0)a.splice(i,1);else a.push({surah:currentSurah,ayah:v.numberInSurah,name:surahs[currentSurah-1]?.englishName||"Surah "+currentSurah});localStorage.setItem(MARKS,JSON.stringify(a));renderPage();updateHome()};
+function showBookmarks(){$("home").style.display="none";$("reader").style.display="none";$("bookmarks").style.display="block";let a=getMarks();$("bookmarkList").innerHTML="";if(!a.length){$("bookmarkList").innerHTML='<div class="empty">No bookmarks yet. Open a surah and tap ☆ Bookmark.</div>';return}a.forEach(m=>{let b=document.createElement("button");b.className="surah";b.innerHTML=`<span class="number"><span>☆</span></span><span class="surahinfo"><b>${esc(m.name)}</b><small>Ayah ${m.ayah}</small></span><span class="surahar">↗</span>`;b.onclick=()=>openSurah(m.surah,m.ayah-1);$("bookmarkList").appendChild(b)})}
+$("bookmarksTop").onclick=showBookmarks;$("viewBookmarks").onclick=showBookmarks;$("bookmarkBack").onclick=()=>{$("bookmarks").style.display="none";$("home").style.display="block"};$("backBtn").onclick=()=>{$("reader").style.display="none";$("home").style.display="block";updateHome()};$("startBtn").onclick=()=>openSurah(1,0);$("continueBtn").onclick=()=>{let l=getLast();openSurah(l?.surah||1,l?.page??0)};
+let tx=0,ty=0;$("page").addEventListener("touchstart",e=>{tx=e.changedTouches[0].clientX;ty=e.changedTouches[0].clientY},{passive:true});$("page").addEventListener("touchend",e=>{let dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))turn(dx<0?1:-1)},{passive:true});
+loadSurahs();
+</script></body></html>
